@@ -1,0 +1,4 @@
+langgraph>=0.2.0
+pymysql>=1.1.0
+python-dotenv>=1.0.0
+（内容由AI生成，仅供参考）

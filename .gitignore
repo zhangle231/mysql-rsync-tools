@@ -1,0 +1,12 @@
+# 敏感配置（含数据库连接信息）
+sync_config.ini
+
+# 同步数据目录（导出文件、时间戳）
+sync_data/
+
+# Python 编译产物
+__pycache__/
+*.pyc
+
+# 打包产物
+*.tar.gz

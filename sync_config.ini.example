@@ -1,0 +1,47 @@
+# ============================================================
+# MySQL 隔离环境离线增量同步系统 - 配置文件模板
+#
+# 使用方式：复制本文件为 sync_config.ini 并填写真实信息
+# ============================================================
+
+[test_db]
+# 测试环境数据库连接（智能体仅连接此库）
+host = 127.0.0.1
+port = 3306
+user = root
+password = your_password
+database = sync_test
+charset = utf8mb4
+connect_timeout = 10
+
+[export]
+# 增量时间字段名（表中必须存在该字段）
+time_field = update_time
+
+# 首次起始时间（仅当 last_sync_time.txt 不存在时生效）
+# 格式: YYYY-MM-DD HH:MM:SS，留空则从 1970-01-01 开始（全量）
+start_time =
+
+# 导出批大小（每批从数据库取多少行）
+batch_size = 5000
+
+# 单表最大增量行数硬限制（超过此值跳过该表）
+max_rows_per_table = 5000000
+
+[paths]
+# 导出数据根目录
+base_dir = ./sync_data
+
+# 业务表清单文件（初始不存在时自动从 information_schema 生成）
+table_list = ./sync_data/table_list.conf
+
+[package]
+# 打包格式（tar.gz / zip）
+format = tar.gz
+
+[cleanup]
+# 是否启用自动清理历史导出
+enabled = true
+
+# 历史导出保留天数
+retention_days = 90
